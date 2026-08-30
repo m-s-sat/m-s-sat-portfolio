@@ -188,6 +188,12 @@ export const achievements = [
     title: 'Semifinalist — Flipkart GRiD 8.0',
     detail: 'National engineering challenge · 2026',
   },
+  {
+    rank: '100+',
+    suffix: '',
+    title: 'Problem Solved LeetCode',
+    detail: 'Data Structure and Algorithms'
+  }
 ];
 
 export const contactInfo = {
