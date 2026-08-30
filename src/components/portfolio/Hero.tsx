@@ -46,7 +46,7 @@ export default function Hero() {
         </h1>
         <div className="mt-[clamp(26px,4vw,54px)] flex flex-wrap items-end justify-between gap-9">
           <p className="min-w-0 max-w-[520px] text-pretty text-[clamp(15px,1.25vw,18.5px)] leading-[1.65] text-[#3a4046]">
-            Software engineer at <span className="font-medium text-acc">Judix</span>, building AI
+            Founding engineer at <span className="font-medium text-acc">Judix</span>, building AI
             systems that answer legal questions from real Supreme Court judgments — plus the cloud
             infrastructure that keeps them up. B.Tech, IIT Patna.
           </p>

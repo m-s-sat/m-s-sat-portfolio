@@ -35,7 +35,7 @@ export default function About() {
             I build things that <span className="font-serif italic text-acc">hold up</span> in production.
           </h2>
           <p className="mb-[18px] max-w-[560px] text-pretty text-[clamp(14.5px,1.15vw,17px)] leading-[1.75] text-[#3a4046]">
-            My journey into software engineering began as a civil engineering undergrad at IIT Patna. Today, I am a Software Engineer at Judix, where I built the core retrieval engine that answers legal queries using cited Supreme Court judgments, the Node.js API powering authentication, and the streaming React frontend on top of it.
+            My journey into software engineering began as a civil engineering undergrad at IIT Patna. Today, I am a Founding Engineer at Judix, where I built the core retrieval engine that answers legal queries using cited Supreme Court judgments, the Node.js API powering authentication, and the streaming React frontend on top of it.
           </p>
           <p className="mb-[34px] max-w-[560px] text-pretty text-[clamp(14.5px,1.15vw,17px)] leading-[1.75] text-[#3a4046]">
             Outside of work, I specialize in complex systems—developing a C++ routing engine over memory-mapped data, designing resilient Kubernetes clusters for traffic spikes, and automating Jenkins pipelines. I am deeply motivated by building robust solutions where performance and correctness truly matter.

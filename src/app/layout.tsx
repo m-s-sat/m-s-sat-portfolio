@@ -19,7 +19,7 @@ const instrumentSerif = Instrument_Serif({
 });
 
 export const metadata: Metadata = {
-  title: 'Mrinal Satyarthi — Software Engineer',
+  title: 'Mrinal Satyarthi - Software Engineer',
   description:
     'Software engineer at Judix, building AI systems that answer legal questions from real Supreme Court judgments — plus the cloud infrastructure that keeps them up.',
 };
