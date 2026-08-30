@@ -24,10 +24,13 @@ export default function Counter({ value, suffix = '', duration = 1100 }: Counter
         io.unobserve(el);
 
         const t0 = performance.now();
+        const isDecimal = value % 1 !== 0;
         const step = (now: number) => {
           const p = Math.min(1, (now - t0) / duration);
           const eased = 1 - Math.pow(1 - p, 3);
-          setDisplay(Math.round(value * eased) + (p === 1 ? suffix : ''));
+          const currentVal = value * eased;
+          const displayVal = isDecimal ? currentVal.toFixed(1) : Math.round(currentVal).toString();
+          setDisplay(displayVal + (p === 1 ? suffix : ''));
           if (p < 1) requestAnimationFrame(step);
         };
         requestAnimationFrame(step);
