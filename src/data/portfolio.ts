@@ -50,17 +50,18 @@ export type ExperienceEntry = {
 
 export const experience: ExperienceEntry[] = [
   {
-    role: 'Software Engineer',
+    role: 'Founding Engineer',
     org: 'Judix Technologies Pvt. Ltd.',
     period: 'Aug 2025 - Present',
     location: 'Remote',
     current: true,
     bullets: [
-      "Developed Judix's core AI to instantly answer legal queries using cited Supreme Court cases.",
-      'Built the Node.js API handling user authentication, subscriptions and live AI search queries.',
-      'Integrated the React frontend with backend APIs to stream live AI responses and legal data.',
+      'Built the search and answer layer over 36,000+ Supreme Court judgments, combining keyword and vector search with reranking so every answer comes back with the cases it cites.',
+      'Built the Razorpay subscription system for a free tier and two paid tiers, handling mid-cycle upgrades and down-grades with prorated billing and safe retries on duplicate webhooks.',
+      'Set up staging and production on Google Cloud Run with Docker, so every push builds and deploys automatically.',
+      'Standardized 20 feature modules onto shared types, common constants, and one LLM calling pattern.',
     ],
-    tags: ['Next.js', 'Node.js', 'Redux.js', 'PostgreSQL', 'MongoDB', 'Cloud Run', 'Docker'],
+    tags: ['Next.js', 'Node.js', 'Redux.js', 'PostgreSQL', 'MongoDB', 'Cloud Run', 'Docker', 'Qdrant','Redis'],
   },
   {
     role: 'Software Engineer, Intern',
@@ -68,8 +69,8 @@ export const experience: ExperienceEntry[] = [
     period: 'May 2025 - Jul 2025',
     location: 'Remote',
     bullets: [
-      'Developed and enhanced the Judix landing page — responsive, clean, user-friendly.',
-      'Debugged the RAG system and supported frontend-backend integration over the API layer.',
+      'Built and shipped the Judix marketing site in Next.js, owning the frontend end to end.',
+      'Debugged retrieval failures in the RAG pipeline and wired frontend components to backend search APIs.',
     ],
     tags: ['Next.js', 'Redux.js', 'Python'],
   },
@@ -163,10 +164,9 @@ export type SkillGroup = {
 export const skillGroups: SkillGroup[] = [
   { title: 'Languages', index: '01', items: ['C++', 'JavaScript', 'TypeScript', 'Python'] },
   { title: 'Frontend', index: '02', items: ['React.js', 'Next.js', 'Redux.js', 'HTML', 'CSS'] },
-  { title: 'Backend', index: '03', items: ['Node.js', 'Express.js', 'FastAPI', 'REST APIs'] },
-  { title: 'Databases', index: '04', items: ['MongoDB', 'PostgreSQL', 'Redis'] },
-  { title: 'DevOps & Cloud', index: '05', items: ['Docker', 'Kubernetes', 'AWS EC2/ECR/EKS/S3', 'Ansible'] },
-  { title: 'CI/CD & Tools', index: '06', items: ['Jenkins', 'Terraform', 'GitHub Actions', 'Vercel', 'Netlify', 'Git'] },
+  { title: 'Backend & Data', index: '03', items: ['Node.js', 'Express.js', 'PostgresSQL','MongoDB','Redis','Qdrant'] },
+  { title: 'AI & Search', index: '04', items: ['RAG', 'reranking', 'vector search', 'LLM APIs(Gemini)'] },
+  { title: 'Cloud and DevOps', index: '05', items: ['GCP (Cloud Run)','AWS (ECR, EKS)', 'Docker','Kubernetes','GitHub Actions','Git'] },
 ];
 
 export const achievements = [
