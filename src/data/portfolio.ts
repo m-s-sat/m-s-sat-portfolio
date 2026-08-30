@@ -31,10 +31,10 @@ export const heroStats = [
 ];
 
 export const aboutStats = [
-  { value: 2, label: 'Years shipping' },
-  { value: 15, suffix: '+', label: 'Technologies' },
+  { value: 1.5, label: 'Years shipping' },
+  { value: 8, suffix: '+', label: 'Technologies' },
   { value: 4, label: 'Shipped projects' },
-  { value: 3, label: 'Hackathon placements' },
+  { value: 3, label: 'Hackathon' },
 ];
 
 export type ExperienceEntry = {
