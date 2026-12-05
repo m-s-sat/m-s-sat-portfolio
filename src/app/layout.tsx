@@ -21,7 +21,7 @@ const instrumentSerif = Instrument_Serif({
 export const metadata: Metadata = {
   title: 'Mrinal Satyarthi - Software Engineer',
   description:
-    'Software engineer at Judix, building AI systems that answer legal questions from real Supreme Court judgments — plus the cloud infrastructure that keeps them up.',
+    'Software engineer at Judix, building AI systems that answer legal questions from real Supreme Court judgments, plus the cloud infrastructure that keeps them up.',
 };
 
 export default function RootLayout({
@@ -30,8 +30,12 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className={`${spaceGrotesk.variable} ${instrumentSerif.variable}`}>
-      <body className="font-sans">
+    <html
+      lang="en"
+      className={`${spaceGrotesk.variable} ${instrumentSerif.variable}`}
+      suppressHydrationWarning
+    >
+      <body className="font-sans" suppressHydrationWarning>
         <StoreProvider>{children}</StoreProvider>
       </body>
     </html>

@@ -1,8 +1,17 @@
 import Image from 'next/image';
+import type { CSSProperties } from 'react';
 import SpinSeal from './SpinSeal';
 import { projects } from '@/data/portfolio';
 
-const STICKY_TOP = ['top-[104px]', 'top-[120px]', 'top-[136px]', 'top-[152px]'];
+// Each stacked card sticks a little lower than the one before it, so their top edges stay visible.
+const STACK_TOP_PX = 104;
+const STACK_STEP_PX = 12;
+// Cards differ in height, so a taller card underneath would show below a shorter one stacked on top.
+// Each card carries an ink-coloured strip (::after) that covers the card it slides over. It starts just
+// above the card's bottom edge, behind the card's own content (isolate + -z-10), so it also fills in
+// the rounded bottom corners.
+const STACK_COVER =
+  "isolate after:pointer-events-none after:absolute after:inset-x-0 after:top-[calc(100%-24px)] after:-z-10 after:h-[144px] after:bg-ink after:content-[''] last:after:hidden";
 
 export default function Projects() {
   return (
@@ -24,8 +33,8 @@ export default function Projects() {
             </h2>
           </div>
           <p className="min-w-0 max-w-[330px] text-[14.5px] leading-[1.7] text-cream/60">
-            Four systems, from a C++ routing engine to a real-time emergency response dashboard. Scroll — they
-            stack.
+            Six systems, heaviest first: real-time messaging, AI triage, self-checking LLM pipelines and a
+            national-scale C++ router. Scroll, they stack.
           </p>
         </div>
 
@@ -33,7 +42,8 @@ export default function Projects() {
           {projects.map((project, i) => (
             <div
               key={project.title}
-              className={`mb-12 last:mb-0 sticky ${STICKY_TOP[i]} max-[860px]:top-[84px]`}
+              className={`sticky mb-12 last:mb-0 top-[var(--stack-top)] max-[860px]:top-[84px] ${STACK_COVER}`}
+              style={{ '--stack-top': `${STACK_TOP_PX + i * STACK_STEP_PX}px` } as CSSProperties}
             >
               <div className="grid grid-cols-1 overflow-hidden rounded-[14px] border border-cream/10 bg-[#16191c] min-[600px]:grid-cols-2">
                 <div className="flex min-h-[clamp(380px,46vw,520px)] flex-col justify-between gap-[26px] p-[clamp(28px,3.2vw,52px)] max-[860px]:min-h-0 max-[860px]:gap-4 max-[860px]:p-[22px]">
@@ -48,14 +58,16 @@ export default function Projects() {
                     <p className="mb-5 max-w-[460px] text-[14.5px] leading-[1.7] text-cream/62">
                       {project.description}
                     </p>
-                    <ul className="flex flex-col gap-2.5 max-[600px]:hidden">
-                      {project.bullets.map((b) => (
-                        <li key={b} className="flex gap-2.5 text-[13.5px] leading-[1.6] text-cream/72">
-                          <span className="flex-none text-acc">→</span>
-                          <span className="min-w-0 flex-1">{b}</span>
-                        </li>
+                    <dl className="grid grid-cols-3 items-start gap-x-[clamp(12px,1.6vw,24px)] border-t border-cream/10 pt-5">
+                      {project.stats.map((s) => (
+                        <div key={s.label} className="flex min-w-0 flex-col-reverse">
+                          <dt className="mt-2 text-[11.5px] leading-[1.45] text-cream/50">{s.label}</dt>
+                          <dd className="text-[clamp(19px,1.9vw,28px)] font-medium leading-none tracking-[-.02em] [overflow-wrap:anywhere]">
+                            {s.value}
+                          </dd>
+                        </div>
                       ))}
-                    </ul>
+                    </dl>
                   </div>
                   <div className="flex flex-wrap items-center justify-between gap-[18px]">
                     <div className="flex flex-wrap gap-[7px]">
@@ -76,13 +88,14 @@ export default function Projects() {
                     </a>
                   </div>
                 </div>
-                <div className="relative hidden min-[600px]:block min-h-[clamp(240px,30vw,520px)] overflow-hidden bg-[#101315] max-[860px]:min-h-[44vw] max-[860px]:max-h-[200px] max-[520px]:min-h-[150px]">
+                <div className="relative hidden min-[600px]:block min-h-[clamp(240px,30vw,520px)] overflow-hidden bg-cream max-[860px]:min-h-[44vw] max-[860px]:max-h-[200px] max-[520px]:min-h-[150px]">
+                  {/* Diagrams are shown whole; multiply blends their white background into the cream panel. */}
                   <Image
                     src={project.image}
-                    alt={project.title}
+                    alt={`${project.title} system architecture`}
                     fill
                     sizes="(max-width: 600px) 100vw, 50vw"
-                    className="object-cover"
+                    className="object-contain p-[clamp(18px,2.6vw,40px)] mix-blend-multiply"
                   />
                   <SpinSeal
                     text={`${project.tags[0].toUpperCase()} · ${project.date.toUpperCase()} · `}

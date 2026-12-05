@@ -20,7 +20,7 @@ export default function Experience() {
             <span className="font-serif italic text-acc">worked</span>
           </h2>
           <p className="mb-[30px] max-w-[340px] text-[14.5px] leading-[1.7] text-[#3a4046]">
-            From intern to full-time engineer on the same product — I know it end to end.
+            From intern to full-time engineer on the same product, so I know it end to end.
           </p>
           <SpinSeal
             text="JUDIX TECHNOLOGIES · REMOTE · INDIA · "
@@ -65,7 +65,7 @@ export default function Experience() {
                   <ul className="mb-6 flex flex-col gap-3">
                     {entry.bullets.map((b) => (
                       <li key={b} className="flex gap-3 text-[14.5px] leading-[1.65] text-[#3a4046]">
-                        <span className="flex-none text-acc">—</span>
+                        <span className="flex-none text-acc">→</span>
                         <span className="min-w-0 flex-1">{b}</span>
                       </li>
                     ))}

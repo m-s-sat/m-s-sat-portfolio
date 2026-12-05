@@ -25,7 +25,7 @@ export const techStack = [
 ];
 
 export const heroStats = [
-  { label: 'Based in', value: 'Patna, India — Remote' },
+  { label: 'Based in', value: 'Patna, India · Remote' },
   { label: 'Focus', value: 'Full-stack · AI · DevOps' },
   { label: 'Currently', value: 'SWE @ Judix Technologies' },
 ];
@@ -33,7 +33,7 @@ export const heroStats = [
 export const aboutStats = [
   { value: 1.5, label: 'Years shipping' },
   { value: 8, suffix: '+', label: 'Technologies' },
-  { value: 4, label: 'Shipped projects' },
+  { value: 6, label: 'Shipped projects' },
   { value: 3, label: 'Hackathon' },
 ];
 
@@ -85,73 +85,113 @@ export const experience: ExperienceEntry[] = [
   },
 ];
 
+export type ProjectStat = {
+  value: string;
+  label: string;
+};
+
 export type Project = {
   number: string;
   date: string;
   title: string;
   description: string;
-  bullets: string[];
+  stats: ProjectStat[];
   tags: string[];
   link: { label: string; href: string };
+  /** System architecture diagram, shown whole on a cream panel. */
   image: string;
 };
 
 export const projects: Project[] = [
   {
     number: '01',
-    date: 'Feb 2026',
-    title: 'Large-Scale Graph Routing Engine',
+    date: 'May 2026',
+    title: 'Telo · Real-Time Messaging',
     description:
-      'A fast road-routing system over real OpenStreetMap data for central India — Dijkstra in C++, with the whole graph memory-mapped to stay under a gigabyte of RAM.',
-    bullets: [
-      "C++ engine navigating central India's full road network",
-      'Memory-mapped files keep a massive graph under 1 GB',
+      'A real-time chat and calling platform with receipts, presence, media and WebRTC voice and video calls. Four TypeScript microservices on a Terraform-built GKE cluster, shipped to staging or production by branch.',
+    stats: [
+      { value: '4', label: 'microservices on GKE' },
+      { value: 'WebRTC', label: 'voice and video calls' },
+      { value: '2 envs', label: 'staging, then production' },
     ],
-    tags: ['C++ / DSA', 'Node.js', 'Next.js', 'TypeScript'],
-    link: { label: 'GitHub', href: 'https://github.com/m-s-sat/map' },
-    image: '/map/cover.png',
+    tags: ['TypeScript', 'WebRTC', 'Kafka', 'GKE', 'Terraform'],
+    link: { label: 'GitHub', href: 'https://github.com/telo-chat' },
+    image: '/telo/architecture.png',
   },
   {
     number: '02',
     date: 'Apr 2026',
-    title: 'RapidCrisis — AI Emergency Response',
+    title: 'Sentinel AI · Rapid Crisis Detection',
     description:
-      'A real-time alert system that watches live sensor data from field devices and notifies responders automatically the moment a crisis signal appears.',
-    bullets: [
-      'Live safety dashboard streaming on-ground sensor telemetry',
-      'AI alert pipeline firing automated SMS to responders',
+      'Real-time crisis detection for hotels and venues. IoT telemetry and camera snapshots are triaged by Gemini, deduplicated, and turned into staff alerts and automated SMS evacuation messages.',
+    stats: [
+      { value: '9', label: 'containers, 6 services' },
+      { value: '3-tier', label: 'confidence routing' },
+      { value: '15', label: 'sensor channels per device' },
     ],
-    tags: ['Next.js', 'TypeScript', 'MongoDB', 'Redis', 'Docker'],
+    tags: ['Gemini', 'LangChain', 'Redis', 'TypeScript', 'Docker'],
     link: { label: 'GitHub', href: 'https://github.com/m-s-sat/rapid-crisis' },
-    image: '/rapid-crisis/cover.png',
+    image: '/rapid-crisis/architecture.png',
   },
   {
     number: '03',
-    date: 'Aug 2025',
-    title: 'Kubernetes Microservice Deployment',
+    date: 'Aug 2026',
+    title: 'Because.ai · KPI Explanation Engine',
     description:
-      'A scalable multi-service application on AWS EKS that absorbs traffic spikes without downtime — every manifest and cluster config authored from scratch.',
-    bullets: [
-      'Multi-service app deployed on AWS EKS with full manifests',
-      'Multi-node cluster with Auto Scaling, zero-downtime spikes',
+      "An engine that detects, explains and fact-checks business-metric moves before anyone asks, and abstains when the evidence doesn't hold up. Built with a team of three for the Accenture Innovation Challenge 2026.",
+    stats: [
+      { value: '8', label: 'pipeline stages, 2 LLM calls' },
+      { value: '79 ms', label: 'for every number, no LLM' },
+      { value: '$0', label: 'per run, local models' },
     ],
-    tags: ['AWS EKS', 'Kubernetes', 'Docker', 'ECR'],
-    link: { label: 'GitHub', href: 'https://github.com/m-s-sat/Kubernetes-Deployment' },
-    image: '/kubernetes/cover.png',
+    tags: ['RAG', 'pgvector', 'Ollama', 'TypeScript', 'Next.js'],
+    link: { label: 'GitHub', href: 'https://github.com/Because-ai' },
+    image: '/because-ai/architecture.png',
   },
   {
     number: '04',
-    date: 'Jul 2025',
-    title: 'CI/CD Automation for Java Microservices',
+    date: 'Feb 2026',
+    title: 'India Road-Network Router',
     description:
-      'Build, test and deploy — fully automated on AWS. A Groovy-scripted Jenkins pipeline with quality gates that stop bad builds before they ever reach ECS.',
-    bullets: [
-      'Jenkins pipeline: auto-build, Maven tests, deploy to AWS ECS',
-      'Dockerized services behind SonarQube quality gates',
+      'Shortest paths over a national-scale OpenStreetMap graph, served by a memory-mapped C++ engine that runs 715 MB of road data inside a free 512 MB container.',
+    stats: [
+      { value: '17 M', label: 'road nodes, 35 M edges' },
+      { value: '512 MB', label: 'free container it fits in' },
+      { value: '150×', label: 'faster load: binary vs CSV' },
     ],
-    tags: ['Jenkins', 'Groovy', 'AWS ECS', 'Maven', 'SonarQube'],
-    link: { label: 'LinkedIn', href: 'https://www.linkedin.com/posts/mrinal-satyarthi_ciabrcd-devops-jenkins-activity-7346688957826445312-fW_z' },
-    image: '/cicd-java/cover.png',
+    tags: ['C++17', 'mmap / CSR', 'Node.js', 'Next.js', 'Leaflet'],
+    link: { label: 'GitHub', href: 'https://github.com/m-s-sat/map' },
+    image: '/map/architecture.png',
+  },
+  {
+    number: '05',
+    date: 'Jun 2025',
+    title: 'Full-Stack E-Commerce Platform',
+    description:
+      'A storefront and admin console with server-side catalogue queries, cart and checkout, and Stripe payments marked paid only when a signed webhook confirms them, never because the browser said so.',
+    stats: [
+      { value: '27', label: 'API endpoints, 7 resources' },
+      { value: 'Stripe', label: 'payments confirmed by webhook' },
+      { value: '310k', label: 'PBKDF2 iterations per password' },
+    ],
+    tags: ['React', 'Redux Toolkit', 'Express', 'MongoDB', 'Stripe'],
+    link: { label: 'GitHub', href: 'https://github.com/m-s-sat/react-ecommerce' },
+    image: '/ecommerce/architecture.png',
+  },
+  {
+    number: '06',
+    date: 'Sep 2025',
+    title: 'GitOps CI/CD on AWS EKS',
+    description:
+      'Terraform builds a three-AZ VPC and EKS cluster; the stage branch only plans and main applies. Every build must clear unit tests, Checkstyle and a SonarQube quality gate before an image ships.',
+    stats: [
+      { value: '3 AZs', label: 'VPC and EKS 1.28 via Terraform' },
+      { value: '4 gates', label: 'tests through to the quality gate' },
+      { value: 'main', label: 'the only branch that applies' },
+    ],
+    tags: ['Terraform', 'AWS EKS', 'GitHub Actions', 'Jenkins', 'SonarQube'],
+    link: { label: 'GitHub', href: 'https://github.com/m-s-sat/iac-vprofile' },
+    image: '/gitops/architecture.png',
   },
 ];
 
@@ -173,25 +213,25 @@ export const achievements = [
   {
     rank: '2',
     suffix: 'nd',
-    title: 'Runner Up — UPES CSA 4.0 Hackathon',
+    title: 'Runner Up · UPES CSA 4.0 Hackathon',
     detail: 'National-level problem-solving competition · 2024',
   },
   {
     rank: '9',
     suffix: 'th',
-    title: 'Rank — AI Agent Hackathon',
+    title: 'Rank · AI Agent Hackathon',
     detail: 'Full-stack frontend and backend services · 2025',
   },
   {
     rank: '8.0',
     suffix: '',
-    title: 'Semifinalist — Flipkart GRiD 8.0',
+    title: 'Semifinalist · Flipkart GRiD 8.0',
     detail: 'National engineering challenge · 2026',
   },
   {
-    rank: '100+',
+    rank: '200+',
     suffix: '',
-    title: 'Problem Solved LeetCode',
+    title: 'Problems Solved on LeetCode',
     detail: 'Data Structure and Algorithms'
   }
 ];

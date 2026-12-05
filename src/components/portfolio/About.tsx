@@ -38,7 +38,7 @@ export default function About() {
             My journey into software engineering began as a civil engineering undergrad at IIT Patna. Today, I am a founding engineer at Judix, where I built the core retrieval engine that answers legal queries using cited Supreme Court judgments, the Node.js API powering authentication, and the streaming React frontend on top of it.
           </p>
           <p className="mb-[34px] max-w-[560px] text-pretty text-[clamp(14.5px,1.15vw,17px)] leading-[1.75] text-[#3a4046]">
-            Outside of work, I specialize in complex systems—developing a C++ routing engine over memory-mapped data, designing resilient Kubernetes clusters for traffic spikes, and automating Jenkins pipelines. I am deeply motivated by building robust solutions where performance and correctness truly matter.
+            Outside of work, I specialize in complex systems: developing a C++ routing engine over memory-mapped data, designing resilient Kubernetes clusters for traffic spikes, and automating Jenkins pipelines. I am deeply motivated by building robust solutions where performance and correctness truly matter.
           </p>
           <div className="grid grid-cols-2 gap-px overflow-hidden rounded-md border border-ink/12 bg-ink/12 sm:grid-cols-4">
             {aboutStats.map((s) => (
