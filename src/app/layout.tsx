@@ -21,7 +21,7 @@ const instrumentSerif = Instrument_Serif({
 export const metadata: Metadata = {
   title: 'Mrinal Satyarthi - Software Engineer',
   description:
-    'Software engineer at Judix, building AI systems that answer legal questions from real Supreme Court judgments, plus the cloud infrastructure that keeps them up.',
+    'Full-stack engineer building complete systems, from real-time back ends and LLM pipelines that check their own work to fast C++ engines and the cloud infrastructure that keeps them up.',
 };
 
 export default function RootLayout({

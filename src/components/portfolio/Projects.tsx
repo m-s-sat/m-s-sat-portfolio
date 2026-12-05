@@ -1,7 +1,8 @@
 import Image from 'next/image';
 import type { CSSProperties } from 'react';
+import Magnetic from './Magnetic';
 import SpinSeal from './SpinSeal';
-import { projects } from '@/data/portfolio';
+import { projects, contactInfo } from '@/data/portfolio';
 
 // Each stacked card sticks a little lower than the one before it, so their top edges stay visible.
 const STACK_TOP_PX = 104;
@@ -111,6 +112,31 @@ export default function Projects() {
               </div>
             </div>
           ))}
+        </div>
+
+        <div className="mt-[clamp(56px,7vw,96px)] flex flex-wrap items-end justify-between gap-8 rounded-[14px] border border-acc/40 bg-[#16191c] p-[clamp(28px,3.2vw,52px)] max-[860px]:p-[22px]">
+          <div className="min-w-0 max-w-[640px]">
+            <div className="mb-4 flex items-center gap-[11px]">
+              <span className="ms-pulse h-[7px] w-[7px] rounded-full bg-acc" />
+              <span className="text-[11px] uppercase tracking-[.18em] text-cream/50">Freelance · on Fiverr</span>
+            </div>
+            <h3 className="mb-4 text-[clamp(28px,3.6vw,52px)] font-medium leading-[1.04] tracking-[-.03em]">
+              Have a system <span className="font-serif italic font-normal text-acc">in mind?</span>
+            </h3>
+            <p className="text-pretty text-[14.5px] leading-[1.7] text-cream/60">
+              Send me what you&apos;re building: a web app, an AI feature, a real-time back end, a cloud pipeline or a
+              performance problem. I&apos;ll reply with questions and a proposed plan before any work starts.
+            </p>
+          </div>
+          <Magnetic
+            href={contactInfo.fiverr}
+            target="_blank"
+            rel="noopener noreferrer"
+            data-cursor-view
+            className="items-center gap-3 whitespace-nowrap rounded-full bg-acc px-[28px] py-[17px] text-[14px] tracking-[.02em] text-cream shadow-[0_6px_22px_rgba(34,70,58,.28)] hover:text-cream"
+          >
+            Hire me on Fiverr <span className="text-[15px]">↗</span>
+          </Magnetic>
         </div>
       </div>
     </section>

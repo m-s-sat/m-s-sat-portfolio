@@ -61,6 +61,9 @@ export default function MobileMenu({ open }: MobileMenuProps) {
       </a>
 
       <div className="mt-auto flex flex-wrap gap-[18px] pt-[30px] text-xs uppercase tracking-[.1em] text-cream/50">
+        <a href={contactInfo.fiverr} target="_blank" rel="noopener noreferrer">
+          Fiverr
+        </a>
         <a href={contactInfo.github} target="_blank" rel="noopener noreferrer">
           GitHub
         </a>

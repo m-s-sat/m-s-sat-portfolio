@@ -35,7 +35,7 @@ export default function Hero() {
         <div className="mb-[clamp(18px,2.6vw,30px)] flex items-center gap-[11px]">
           <span className="ms-pulse h-[7px] w-[7px] rounded-full bg-acc" />
           <span className="text-xs font-medium uppercase tracking-[.16em] text-acc">
-            Available for SDE roles &amp; internships
+            Available for SDE roles, internships &amp; freelance work
           </span>
         </div>
         <h1 className="text-[clamp(50px,11.5vw,188px)] font-medium leading-[.85] tracking-[-.045em]">
@@ -46,11 +46,21 @@ export default function Hero() {
         </h1>
         <div className="mt-[clamp(26px,4vw,54px)] flex flex-wrap items-end justify-between gap-9">
           <p className="min-w-0 max-w-[520px] text-pretty text-[clamp(15px,1.25vw,18.5px)] leading-[1.65] text-[#3a4046]">
-            Founding engineer at <span className="font-medium text-acc">Judix</span>, building AI
-            systems that answer legal questions from real Supreme Court judgments - plus the cloud
-            infrastructure that keeps them up. B.Tech, IIT Patna.
+            Full-stack engineer building <span className="font-medium text-acc">complete systems</span>,
+            from real-time back ends and LLM pipelines that check their own work to fast C++ engines and the
+            cloud infrastructure that keeps them up. B.Tech, IIT Patna.
           </p>
           <div className="flex flex-wrap gap-3">
+            <Magnetic
+              href={contactInfo.fiverr}
+              target="_blank"
+              rel="noopener noreferrer"
+              data-cursor-view
+              className="items-center gap-3 whitespace-nowrap rounded-full bg-acc px-[26px] py-4 text-[13.5px] tracking-[.02em] text-cream shadow-[0_6px_22px_rgba(34,70,58,.28)] hover:text-cream"
+            >
+              <span className="ms-pulse block h-[6px] w-[6px] flex-none rounded-full bg-cream" />
+              Hire me on Fiverr <span className="text-[15px]">↗</span>
+            </Magnetic>
             <Magnetic
               href="#projects"
               className="items-center gap-3 whitespace-nowrap rounded-full bg-ink px-[26px] py-4 text-[13.5px] tracking-[.02em] text-cream hover:text-cream"

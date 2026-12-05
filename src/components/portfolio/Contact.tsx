@@ -37,6 +37,15 @@ export default function Contact() {
           </div>
           <div className="flex flex-wrap gap-[11px]">
             <Magnetic
+              href={contactInfo.fiverr}
+              target="_blank"
+              rel="noopener noreferrer"
+              data-cursor-view
+              className="items-center whitespace-nowrap rounded-full border border-cream/22 px-[26px] py-[15px] text-[13px] tracking-[.03em]"
+            >
+              Fiverr ↗
+            </Magnetic>
+            <Magnetic
               href={contactInfo.github}
               target="_blank"
               data-cursor-view
@@ -51,6 +60,16 @@ export default function Contact() {
               className="items-center whitespace-nowrap rounded-full border border-cream/22 px-[26px] py-[15px] text-[13px] tracking-[.03em]"
             >
               LinkedIn ↗
+            </Magnetic>
+            <Magnetic
+              href={contactInfo.x}
+              target="_blank"
+              rel="noopener noreferrer"
+              data-cursor-view
+              aria-label="X (Twitter) profile"
+              className="items-center whitespace-nowrap rounded-full border border-cream/22 px-[26px] py-[15px] text-[13px] tracking-[.03em]"
+            >
+              X ↗
             </Magnetic>
             <Magnetic
               href={contactInfo.resume}

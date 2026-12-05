@@ -50,7 +50,7 @@ export type ExperienceEntry = {
 
 export const experience: ExperienceEntry[] = [
   {
-    role: 'Founding Engineer',
+    role: 'Software Engineer',
     org: 'Judix Technologies Pvt. Ltd.',
     period: 'Aug 2025 - Present',
     location: 'Remote',
@@ -242,5 +242,7 @@ export const contactInfo = {
   altEmail: 'mrinal_2401ce60@iitp.ac.in',
   github: 'https://github.com/m-s-sat',
   linkedin: 'https://www.linkedin.com/in/mrinal-satyarthi/',
+  x: 'https://x.com/MrinalSatyarth1',
+  fiverr: 'https://www.fiverr.com/s/vb8dY3r',
   resume: '/resume',
 };
